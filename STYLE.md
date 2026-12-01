@@ -92,6 +92,18 @@ If a new play needs a component that is not in this list, add its styles to `ass
 
 **Placeholder plays** (planned products) link `../../assets/kit.css` and then `play.css`, and contain only the cover, a `.gate` with status and timing, and a "What this will contain" list.
 
+### Guided story with Mu (Stage 1, BDR)
+
+The BDR stage of every play is a guided story. Mu, the TestMu guide, walks the rep through the play one beat at a time: it explains one thing, shows it on the stage, asks a question and reacts to the answer. Performance Testing is the reference.
+
+- Load `../../assets/guide.css` after `play.css`, and `../../assets/guide.js` after `../../assets/bdr.js` (it reuses its logos, icons and sample cards).
+- Render with `Guide.render(document.getElementById('bdrApp'), window.BDR_DATA, aud, OUT[aud])`. The AE and AM stage keeps `BDRStage.render`.
+- Do not write the story by hand. `guide.js` builds it from the same `BDR_DATA` steps (`world`, `people`, `signals`, `timing`, `outreach`, `pushback`, `qualify`, `exam`) and `OUT` messages, for both New logo and Existing customer. New content goes into the data, not the engine.
+- Each step's `coach` becomes Mu's tip at the end of the chapter, and its `quiz` becomes the quick check. The exam's `focus` text is shown for each topic the rep got wrong, so write it as "Replay chapter N ..." and name what to do in the story.
+- The story never makes the page scroll on a laptop or desktop. Busy chapters split the stage into panels (`pan` in `guide.js`), and on shorter screens the stage shrinks smoothly to fit (down to 60%). Phones scroll as normal.
+- Mu is original artwork drawn in `guide.js`. Do not replace it with a known character.
+- Layout: thin chapter bars, then Mu's wide narration bar (text, answers, Back and Next), then the stage. Only what Mu is talking about stands out; the rest fades back. Detailed cards stay folded until Mu points at them or the rep taps them. Story motion is slower than the rest of the kit (up to about 1s) so it reads well when presented, and it all switches off under `prefers-reduced-motion`.
+
 ## 4. Product logos
 
 Logos live in `assets/logos/<slug>.svg` or `.png` and appear in three places: the home page card, the roadmap chip, and the play's cover.

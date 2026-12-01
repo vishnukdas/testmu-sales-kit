@@ -539,5 +539,5 @@ function copy(t){
   try{navigator.clipboard.writeText(txt).then(done,fb)}catch(x){fb()}
 }
 /* resetCurrent: start the open scene fresh (the role page calls it when a product is shown again) */
-window.BDRStage={render:render,resetCurrent:function(){APPS.forEach(function(a){if(!a.isConnected||a.closest('[hidden]'))return;resetScene(a,a.__cur);var p=a.querySelector('[data-bp="'+a.__cur+'"]');if(p){p.hidden=false;enter(p)}})}};
+window.BDRStage={kit:{ic:ic,esc:esc,ph:ph,logo:logo,pg:pg,mark:mark,mock:mock,vis:vis},render:render,resetCurrent:function(){APPS.forEach(function(a){if(!a.isConnected||a.closest('[hidden]'))return;resetScene(a,a.__cur);var p=a.querySelector('[data-bp="'+a.__cur+'"]');if(p){p.hidden=false;enter(p)}})}};
 })();
