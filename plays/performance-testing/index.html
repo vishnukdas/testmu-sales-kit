@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="../../assets/kit.css?v=202611252025">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="../../assets/play.css?v=202611252025">
+<link rel="stylesheet" href="../../assets/play.css?v=202612011200">
+<link rel="stylesheet" href="../../assets/guide.css?v=202612011200">
 </head>
 <body>
 <header class="hero">
@@ -172,7 +173,7 @@ Decision owner:                     Decision date:</pre></div>
 </div></main>
 
 <script>
-/* Stage 1 content for the BDR story. Rendered by assets/bdr.js.
+/* Stage 1 content for the BDR story. Shown as a guided story with Mu by assets/guide.js (drawing helpers from assets/bdr.js).
    lg: brand logos from assets/logos/tools ('#word' shows a text chip). pg + c: a drawn pictogram and its colour.
    coach: the coach's note behind each scene. quiz: a one-question check (a = index of the right option). */
 window.BDR_DATA=(function(){
@@ -272,13 +273,13 @@ new:{mission:'Get the person who owns load testing on a call with your AE',steps
    {topic:'Brush-offs',q:'They say: "We already have a tool." Your reply?',opts:['"Ours is better."','"Is it on the same platform as your functional testing, or a separate contract?"','"No problem, I will try next year."'],a:1,why:'Acknowledge it, then ask one question about how they load test.'},
    {topic:'Book it',q:'Which answer means nurture, not book?',opts:['"We run JMeter on our own servers."','"We had a slowdown during the last sale."','"We have no peak, release or renewal coming up."'],a:2,why:'No date means no urgency yet. Keep warm and book later.'}],
   focus:{
-   'Their world':'Flip the Today and With HyperExecute switch again and say the green line out loud. Read the Never say strip.',
-   'Their people':'Tap each group in Their people. Start with the influencer, and learn who decides.',
-   'The moment':'Open each signal in the finder. Learn which ones are strong, and that two medium equal one strong.',
+   'Their world':'Replay chapter 1. Flip the switch to With HyperExecute, say the blue line out loud, and read the Never say card.',
+   'Their people':'Replay chapter 2. Start with the influencer, and learn who decides.',
+   'The moment':'Replay chapter 3. Tap each signal to see where to find it. Learn which are strong, and that two medium equal one strong.',
    'Time it':'Look at the calendar. Outreach starts about three months before each peak.',
-   'Reach out':'Fill in Your details and read the cold call opener with your own signal.',
-   'Brush-offs':'Flip every card. Each reply is one question, never an argument.',
-   'Book it':'Open the five questions and learn the good answer and the warning sign for each.'}}
+   'Reach out':'Fill in your details in chapter 5 and read the cold call opener with your own signal.',
+   'Brush-offs':'Replay the call in chapter 6. Each reply is one question, never an argument.',
+   'Book it':'Replay chapter 7 and learn the good answer and the warning sign for each question.'}}
 ]},
 ex:{kicker:'Stage 1 · Existing customer',mission:'Turn a happy TestMu user into an intro to their load testing owner',steps:[
  {type:'world',label:'Their world',icon:'globe',title:'What we sell',cap:'They already trust TestMu. Flip the switch.',
@@ -356,9 +357,9 @@ ex:{kicker:'Stage 1 · Existing customer',mission:'Turn a happy TestMu user into
    {topic:'Book it',q:'Who has to agree before you book the expansion call?',opts:['Only the champion','The AM','Nobody'],a:1,why:'The AM must agree the account is healthy enough to expand.'}],
   focus:{
    'Their world':'Flip the switch again: one account, no new vendor, load tests on every release.',
-   'Their people':'Follow the path in Their people: champion, then the load testing owner, then who signs off.',
-   'The moment':'Read the four AM steps and the account checks, then open each signal in the finder.',
-   'Brush-offs':'Flip every card. Turn each brush-off into a name or a date.',
+   'Their people':'Replay chapter 2: champion, then the load testing owner, then who signs off.',
+   'The moment':'Replay chapter 3: the four AM steps, the account checks, then tap each signal.',
+   'Brush-offs':'Replay the call in chapter 6. Turn each brush-off into a name or a date.',
    'Book it':'Learn the five expansion questions and who must agree before you book.'}}
 ]}};
 /* Placeholders in messages: a label, a short name, and options for the dropdown (BDRs can also type their own). */
@@ -543,7 +544,8 @@ return {new:{kicker:'Stage 2 · Your mission',mission:'Turn the booked meeting i
         ex:{kicker:'Stage 2 · Existing customer',mission:'Add performance testing to their TestMu contract, with the AM',doneText:'Done. Hand it to the SE for Stage 3.',steps:steps(true)}};
 })();
 </script>
-<script src="../../assets/bdr.js?v=202611252025"></script>
+<script src="../../assets/bdr.js?v=202612011200"></script>
+<script src="../../assets/guide.js?v=202612011200"></script>
 <script>
 (function(){
 var STORY='../../stories/performance-testing/';
@@ -769,7 +771,7 @@ function setAud(a){
   $('#audNew').setAttribute('aria-pressed',String(a==='new'));$('#audEx').setAttribute('aria-pressed',String(a==='ex'));
   $$('[data-aud]').forEach(function(x){x.hidden=x.dataset.aud!==a});
   renderOut();renderDemo();build();
-  if(window.BDRStage)BDRStage.render(document.getElementById('bdrApp'),window.BDR_DATA,a,OUT[a]);
+  if(window.Guide)Guide.render(document.getElementById('bdrApp'),window.BDR_DATA,a,OUT[a]);else if(window.BDRStage)BDRStage.render(document.getElementById('bdrApp'),window.BDR_DATA,a,OUT[a]);
   if(window.BDRStage&&window.AE_DATA)BDRStage.render(document.getElementById('aeApp'),window.AE_DATA,a);
   try{localStorage.setItem('perfplay-aud',a)}catch(e){}
 }
