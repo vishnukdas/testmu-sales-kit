@@ -479,3 +479,27 @@
 .m-crow .m-who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
 @media (max-width:720px){.m-cal-h,.m-crow{grid-template-columns:repeat(12,minmax(0,1fr))}.m-crow .m-who small{white-space:normal;max-width:none}}
 .m-glow{max-width:100%;max-height:100%}
+
+/* What they use today: free and open source tools vs paid platforms */
+.m-tools{padding:12px 16px}
+.m-tcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.m-tc{border-radius:12px;padding:10px 12px;border:1px solid transparent;transition:opacity .4s ease,filter .4s ease,box-shadow .4s ease,border-color .4s ease}
+.m-tc.free{background:linear-gradient(135deg,rgba(62,107,240,.06),rgba(34,195,181,.08))}
+.m-tc.paid{background:#F4F5F7}
+.m-tc.m-on{border-color:color-mix(in srgb,var(--acc) 30%,transparent);box-shadow:0 18px 40px -26px rgba(62,107,240,.45)}
+.m-tc.m-fade{opacity:.38;filter:saturate(.35)}
+.m-tsub{margin:1px 0 6px;font-size:13px;color:var(--muted)}
+.m-tc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.m-ti{display:flex;gap:10px;align-items:flex-start}
+.m-ti .b-lg{width:32px;height:32px;border-radius:9px}
+.m-ti .b-lg img{width:19px;height:19px}
+.m-ti .b-lg.m-tx{width:auto;min-width:32px;padding:0 5px;font-size:9px;color:#475569}
+.m-ti b{font-size:14px}
+.m-ti small{display:block;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.m-chip{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font:600 10.5px/1.6 var(--mono);font-style:normal;vertical-align:1px}
+.m-chip.ok{background:#E7F6EC;color:#15803D}
+.m-chip.no{background:#EEF0F3;color:#64748B}
+.m-thint{margin-top:8px;padding:10px 14px}
+.m-k.m-enter .m-ti{animation:mUp .6s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--j,0)*70ms + 200ms)}
+@media (max-width:720px){.m-tcols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.m-ti{animation:none!important}.m-tc{transition:none!important}}

@@ -51,6 +51,12 @@ var B={};
 B.world=function(st,D,ctx){
   var cover=pan(k('cover','<div class="m-cvh"><span class="m-sh">'+ic('target')+'Your mission</span><p class="m-cvm">'+esc(D.mission)+'</p></div><ol class="m-cvl">'+D.steps.map(function(x,i){return '<li style="--i:'+i+'"><span class="m-cvn">'+ic(x.icon||'dot')+'</span><span><small>Chapter '+(i+1)+'</small><b>'+esc(x.label)+'</b><em>'+esc(x.title)+'</em></span></li>'}).join('')+'</ol>','m-card m-cover'),'z');
   var s=cover+'<div class="m-row3">'+st.intro.map(function(x,i){return pan(k('i'+i,'<span class="b-pg" style="--pc:'+x.c+'">'+ic(x.i)+'</span><div><span class="m-sh">'+esc(x.h)+'</span><p>'+esc(x.t)+'</p></div>','m-card m-intro'),'a')}).join('')+'</div>';
+  if(st.tools){var T=st.tools,j=0;
+    var item=function(x,f){return '<li class="m-ti" style="--j:'+(j++)+'">'+(x.lg?logo(x.lg):'<span class="b-lg b-txt m-tx">'+esc(x.txt)+'</span>')+'<span><b>'+esc(x.t)+'</b>'+(f?(x.ok?'<em class="m-chip ok">Runs as is</em>':'<em class="m-chip no">Not as is</em>'):'')+'<small>'+esc(x.d)+'</small></span></li>'};
+    var col=function(c,key,f){return '<div class="m-tc '+key+'" data-sub="'+key+'"><span class="m-sh">'+esc(c.h)+'</span><p class="m-tsub">'+esc(c.sub)+'</p><ul>'+c.items.map(function(x){return item(x,f)}).join('')+'</ul></div>'};
+    s+=pan(k('tools','<span class="m-sh">'+esc(T.h)+'</span><div class="m-tcols">'+col(T.free,'free',1)+col(T.paid,'paid',0)+'</div>','m-card m-tools'),'t');
+    if(T.hint)s+=pan(k('thint',ic('alert')+'<p>'+esc(T.hint)+'</p>','m-card m-tipc m-thint'),'t');
+  }
   s+=pan(k('cmp','<div class="m-switch" role="group" aria-label="Compare"><button type="button" data-ws="today" aria-pressed="true">'+esc(st.todayL||'Today')+'</button><button type="button" data-ws="with" aria-pressed="false">'+esc(st.withL)+'</button><i aria-hidden="true"></i></div>'+
     '<div class="m-cols">'+st.cols.map(function(c){return '<div class="m-col"><span class="m-sh">'+esc(c.h)+'</span><div class="m-vw"><div class="t">'+vis(c.today)+'</div><div class="w">'+vis(c['with'])+'</div></div><p><span class="t">'+esc(c.today.t)+'</span><span class="w">'+esc(c['with'].t)+'</span></p></div>'}).join('')+'</div>'+
     '<p class="m-capl"><span class="t">'+esc(st.capToday)+'</span><span class="w">'+esc(st.capWith)+'</span></p>','m-card m-cmp'),'b');
@@ -62,6 +68,12 @@ B.world=function(st,D,ctx){
     {pan:'z',show:['cover'],say:'Hi, I am <b>Mu</b>. I will walk you through this play in '+ctx.n+' short chapters, and ask you a few questions on the way. Here is your mission, and the story we will follow. Press <b>Next</b> when you are ready.',mood:'wave'},
   ];
   st.intro.forEach(function(x,i){b.push({pan:'a',show:['i'+i],hl:'i'+i,say:'<b>'+esc(x.h)+'.</b> '+esc(x.t),mood:i===1?'oops':i===2?'happy':''})});
+  if(st.tools){
+    b.push({pan:'t',show:['tools'],hl:'tools',say:'Before the pitch, know what they use today. Load testing tools come in two kinds: <b>free and open source</b>, and <b>paid platforms</b>.'});
+    b.push({pan:'t',hl:'tools',sub:'free',say:'<b>JMeter, Gatling and k6</b> are free and open source. We run those scripts <b>as they are</b>. Locust is free too, but we do not run it as is.'});
+    b.push({pan:'t',hl:'tools',sub:'paid',mood:'oops',say:'<b>BlazeMeter, NeoLoad and LoadRunner</b> are paid. Teams pay a licence, often by the number of virtual users. Never promise LoadRunner scripts run as they are.'});
+    b.push({pan:'t',show:['thint'],hl:'thint',mood:'think',say:'Free tools still cost money: someone builds and babysits the load servers. That is the gap we fill.'});
+  }
   b.push({pan:'b',show:['cmp'],hl:'cmp',say:'Here is their world today. '+esc(st.capToday)});
   b.push({task:'switch',hl:'cmp',say:'Your turn. Flip the switch to <b>'+esc(st.withL)+'</b> and watch what changes.',ok:'That is the whole pitch: <b>'+esc(st.capWith)+'</b>',mood:'think'});
   if(st.who){var g=st.who[0];b.push({pan:'c',show:['who'],hl:'who',say:'<b>'+esc(g.h)+':</b> '+esc(list(g.items.map(function(x){return x.t})))+'.'+st.who.slice(1).map(function(o){return ' <b>'+esc(o.h)+':</b> '+esc(list(o.items.map(function(x){return x.t})))+'.'}).join('')})}
@@ -278,6 +290,7 @@ function beat(el,j){
   var cp=null;for(var z=0;z<=j;z++)if(c.beats[z].pan)cp=c.beats[z].pan;
   sc.querySelectorAll('[data-pan]').forEach(function(n){n.classList.toggle('m-off',!!cp&&n.dataset.pan.split(' ').indexOf(cp)<0)});
   sc.classList.toggle('has-hl',!!b.hl);
+  sc.querySelectorAll('[data-sub]').forEach(function(n){var p=n.closest('[data-k]'),act=!!b.sub&&!!p&&p.dataset.k===b.hl;n.classList.toggle('m-on',act&&n.dataset.sub===b.sub);n.classList.toggle('m-fade',act&&n.dataset.sub!==b.sub)});
   /* chat: the current brush-off */
   for(var y=0;y<=j;y++){if(c.beats[y].after&&g.ans[g.ch+':'+y]!=null)c.beats[y].after(sc)}
   if(b.chat!=null||c.step.type==='pushback'){var ci=b.chat==null?c.step.items.length-1:b.chat;sc.querySelectorAll('[data-ci]').forEach(function(n){n.classList.toggle('cur',+n.dataset.ci===ci)});sc.querySelectorAll('[data-ti]').forEach(function(n){n.classList.toggle('cur',+n.dataset.ti===ci)});var cn=sc.querySelector('.m-cnt2');if(cn)cn.textContent=ci>=0?(ci+1)+' of '+c.step.items.length:''}
@@ -328,10 +341,11 @@ function fit(el){
   if(window.innerWidth<=720){fi.style.transform='';fi.style.width='';box.style.height='';el.__s=1;return}
   var top=box.getBoundingClientRect().top+window.scrollY,vh=window.innerHeight;
   try{if(window.frameElement){top+=window.frameElement.getBoundingClientRect().top+window.parent.scrollY;vh=window.parent.innerHeight}}catch(e){}
-  var A=Math.max(240,vh-top-16-(el.__extra||0)),s=1;
+  var A=Math.max(240,vh-top-16-(el.__extra||0)),s=1,ws=0;
   fi.style.width='';var h=fi.offsetHeight;
-  if(h>A){for(var n=0;n<3;n++){s=Math.max(.6,Math.min(1,A/h));fi.style.width=(100/s)+'%';h=fi.offsetHeight;if(h*s<=A+1)break}}
-  s=Math.max(.6,Math.min(1,A/h));if(s>=.995){s=1;fi.style.width=''}
+  if(h>A){for(var n=0;n<3;n++){s=Math.max(.6,Math.min(1,A/h));fi.style.width=(100/s)+'%';ws=s;h=fi.offsetHeight;if(h*s<=A+1)break}}
+  /* Never scale up past the width set above, or the right edge is cut off. */
+  s=Math.max(.6,Math.min(1,A/h));if(ws&&s>ws)s=ws;if(s>=.995){s=1;fi.style.width=''}
   el.__s=s;fi.style.transform=s<1?'scale('+s.toFixed(4)+')':'';box.style.height=Math.ceil(h*s)+'px';
   /* Space below the story (page padding, the frame's container) is learned once: if the page still scrolls, shrink by that much. */
   clearTimeout(el.__ft);el.__ft=setTimeout(function(){
