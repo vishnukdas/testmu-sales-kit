@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../../assets/kit.css?v=202611252025">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/play.css?v=202612011200">
-<link rel="stylesheet" href="../../assets/guide.css?v=202612011200">
+<link rel="stylesheet" href="../../assets/guide.css?v=202612031300">
 </head>
 <body>
 <header class="hero">
@@ -176,6 +176,19 @@ Decision owner:                     Decision date:</pre></div>
 /* Stage 1 content for the BDR story. Shown as a guided story with Mu by assets/guide.js (drawing helpers from assets/bdr.js).
    lg: brand logos from assets/logos/tools ('#word' shows a text chip). pg + c: a drawn pictogram and its colour.
    coach: the coach's note behind each scene. quiz: a one-question check (a = index of the right option). */
+var TOOLSCAPE={
+ h:'What they use today',
+ free:{h:'Free and open source',sub:'We run these scripts as they are',items:[
+  {lg:'jmeter',t:'Apache JMeter',d:'The most common load tool. Free, Java, scripts saved as .jmx files.',ok:1},
+  {lg:'gatling',t:'Gatling',d:'Free and open source, tests written as code. A paid Enterprise edition exists.',ok:1},
+  {lg:'k6',t:'Grafana k6',d:'Free and open source, tests written in JavaScript. A paid cloud version exists.',ok:1},
+  {txt:'Locust',t:'Locust',d:'Free and open source, written in Python. We do not run Locust scripts as they are.',ok:0}]},
+ paid:{h:'Paid platforms',sub:'Licences, often priced by virtual users',items:[
+  {lg:'blazemeter',t:'BlazeMeter (Perforce)',d:'Cloud service that runs JMeter and other open source scripts at scale.'},
+  {lg:'neoload',t:'NeoLoad (Tricentis)',d:'Enterprise load testing platform with its own design tool.'},
+  {lg:'loadrunner',t:'LoadRunner (OpenText)',d:'The long-standing enterprise tool, now sold as OpenText Performance Engineering. We do not run its scripts as they are.'}]},
+ hint:'Free tools still cost money: someone has to build and run the load servers. Paid tools cost a licence on top.'
+};
 window.BDR_DATA=(function(){
 var SEARCH_LEADERS='("head of SRE" OR "director of SRE" OR "head of site reliability" OR "head of platform" OR "director of platform engineering" OR "head of performance engineering")';
 var SEARCH_TESTERS='("performance test" OR "performance engineer" OR "load test" OR "performance architect") AND (JMeter OR BlazeMeter OR LoadRunner OR NeoLoad OR Gatling OR k6 OR Locust OR Taurus OR OctoPerf OR Artillery OR WebLOAD)';
@@ -192,7 +205,7 @@ var TIMING={type:'timing',label:'Time it',icon:'calendar',title:'Reach out befor
 var DONT=['Locust or LoadRunner scripts run as they are','A price (deal desk owns pricing)'];
 var D={
 new:{mission:'Get the person who owns load testing on a call with your AE',steps:[
- {type:'world',label:'Their world',icon:'globe',title:'What we sell',cap:'Flip the switch. That is the whole pitch.',
+ {type:'world',label:'Their world',icon:'globe',title:'What we sell',tools:TOOLSCAPE,cap:'Flip the switch. That is the whole pitch.',
   coach:'You do not need to explain performance testing. You need the right person, a signal, and five questions that show whether there is a deal. The buyer already has load scripts: HyperExecute runs those same scripts with load split across regions in one job, and creates and removes the load generators for each run.',
   intro:[
    {h:'What it is',i:'gauge',c:'#3E6BF0',t:'Performance testing (load testing) checks that an app stays fast when thousands of people use it at once, like on Black Friday.'},
@@ -260,10 +273,11 @@ new:{mission:'Get the person who owns load testing on a call with your AE',steps
   tag:'Tag the opportunity: HyperExecute performance testing',
   handoff:'Account:\nContact and role:\nExisting TestMu customer: Yes / No (if yes, use the Existing TestMu customer view)\nSignal that started this:\nLoad tool today (JMeter / Gatling / k6 / LoadRunner / BlazeMeter / other):\nWhere the generators run:\nHow often they run load tests:\nNext peak event or tool renewal date:\nOther people involved:\nWhat they said, in their words:',
   quiz:{q:'Which answer means park, not book?',opts:['"We use Gatling."','"We only use Locust."','"We use BlazeMeter."'],a:1,why:'Locust is not supported. Gatling and BlazeMeter (JMeter) scripts move over as they are.'}},
- {type:'exam',label:'Test yourself',icon:'star',title:'Final check',cap:'Ten questions on everything so far. See where to focus before your first call.',
+ {type:'exam',label:'Test yourself',icon:'star',title:'Final check',cap:'Eleven questions on everything so far. See where to focus before your first call.',
   qs:[
    {topic:'Their world',q:'What does HyperExecute do with the load scripts a team already has?',opts:['Asks them to rewrite the scripts','Runs the same JMeter, Gatling and k6 scripts, from many regions in one job','Converts them to Locust'],a:1,why:'Their scripts run as they are. That is why the switch costs them so little.'},
    {topic:'Their world',q:'Which of these must you never say?',opts:['"Your JMeter scripts run as they are."','"Locust and LoadRunner scripts run as they are."','"Load can come from several regions in one job."'],a:1,why:'Locust is not supported and LoadRunner needs a rebuild. Also never quote a price.'},
+   {topic:'Their world',q:'Which of these is a paid load testing platform?',opts:['NeoLoad','JMeter','k6'],a:0,why:'NeoLoad is a paid Tricentis platform. JMeter and k6 are free and open source.'},
    {topic:'Their people',q:'Who owns the decision and the budget for load testing?',opts:['Head of SRE or Head of Platform','A Performance Test Engineer','The CTO'],a:0,why:'Heads of SRE and Platform own performance and the load rig.'},
    {topic:'Their people',q:'Who should you reach out to first?',opts:['An automation engineer','A Performance Test Lead or Architect','IT Director'],a:1,why:'Influencers shape the decision and take the case to their head.'},
    {topic:'The moment',q:'Which of these is a strong signal?',opts:['A cloud migration','A public slowdown','The company is hiring a performance engineer'],a:2,why:'Hiring is strong. Slowdowns and migrations are medium.'},
@@ -282,7 +296,7 @@ new:{mission:'Get the person who owns load testing on a call with your AE',steps
    'Book it':'Replay chapter 7 and learn the good answer and the warning sign for each question.'}}
 ]},
 ex:{kicker:'Stage 1 · Existing customer',mission:'Turn a happy TestMu user into an intro to their load testing owner',steps:[
- {type:'world',label:'Their world',icon:'globe',title:'What we sell',cap:'They already trust TestMu. Flip the switch.',
+ {type:'world',label:'Their world',icon:'globe',title:'What we sell',tools:TOOLSCAPE,cap:'They already trust TestMu. Flip the switch.',
   coach:'This is an expansion, not a cold sale. The account may run HyperExecute already, or only other TestMu products such as the browser and device cloud, KaneAI or Test Manager. Check which, align with the AM, use the champion you already have to reach the load testing owner, and book the call.',
   intro:[
    {h:'What it is',i:'gauge',c:'#3E6BF0',t:'Performance testing (load testing) checks that an app stays fast when thousands of people use it at once, like on Black Friday.'},
@@ -545,7 +559,7 @@ return {new:{kicker:'Stage 2 · Your mission',mission:'Turn the booked meeting i
 })();
 </script>
 <script src="../../assets/bdr.js?v=202612011200"></script>
-<script src="../../assets/guide.js?v=202612011200"></script>
+<script src="../../assets/guide.js?v=202612031300"></script>
 <script>
 (function(){
 var STORY='../../stories/performance-testing/';
