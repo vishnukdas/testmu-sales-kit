@@ -51,6 +51,13 @@ var B={};
 B.world=function(st,D,ctx){
   var cover=pan(k('cover','<div class="m-cvh"><span class="m-sh">'+ic('target')+'Your mission</span><p class="m-cvm">'+esc(D.mission)+'</p></div><ol class="m-cvl">'+D.steps.map(function(x,i){return '<li style="--i:'+i+'"><span class="m-cvn">'+ic(x.icon||'dot')+'</span><span><small>Chapter '+(i+1)+'</small><b>'+esc(x.label)+'</b><em>'+esc(x.title)+'</em></span></li>'}).join('')+'</ol>','m-card m-cover'),'z');
   var s=cover+'<div class="m-row3">'+st.intro.map(function(x,i){return pan(k('i'+i,'<span class="b-pg" style="--pc:'+x.c+'">'+ic(x.i)+'</span><div><span class="m-sh">'+esc(x.h)+'</span><p>'+esc(x.t)+'</p></div>','m-card m-intro'),'a')}).join('')+'</div>';
+  if(st.incidents){var IN=st.incidents;
+    var line='<svg class="m-fline" viewBox="0 0 120 34" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="up" pathLength="100" d="M2 30 L24 26 L44 20 L62 12 L76 4"/><path class="dn" pathLength="100" d="M76 4 L86 30 L118 30"/></svg>';
+    s+='<div class="m-frow">'+IN.items.map(function(x,i){return pan(k('f'+i,'<div class="m-fj" style="--fd:'+(i*0.7)+'s"><div class="m-fbar"><i></i><i></i><i></i><span class="m-fcode">'+esc(x.code)+'</span></div>'+
+      '<div class="m-fmeta">'+ic(x.icon)+'<span>'+esc(x.when)+'</span></div><b class="m-fwho" data-t="'+esc(x.who)+'">'+esc(x.who)+'</b><span class="m-fev">'+esc(x.event)+'</span>'+line+
+      '<p>'+esc(x.what)+'</p><p class="m-fwhy"><b>Why:</b> '+esc(x.why)+'</p></div>','m-card m-fail'),'x')}).join('')+'</div>';
+    s+=pan(k('fnote',esc(IN.note),'m-fnote'),'x');
+  }
   if(st.tools){var T=st.tools,j=0;
     var item=function(x,f){return '<li class="m-ti" style="--j:'+(j++)+'">'+(x.lg?logo(x.lg):'<span class="b-lg b-txt m-tx">'+esc(x.txt)+'</span>')+'<span><b>'+esc(x.t)+'</b>'+(f?(x.ok?'<em class="m-chip ok">Runs as is</em>':'<em class="m-chip no">Not as is</em>'):'')+'<small>'+esc(x.d)+'</small></span></li>'};
     var col=function(c,key,f){return '<div class="m-tc '+key+'" data-sub="'+key+'"><span class="m-sh">'+esc(c.h)+'</span><p class="m-tsub">'+esc(c.sub)+'</p><ul>'+c.items.map(function(x){return item(x,f)}).join('')+'</ul></div>'};
@@ -67,6 +74,10 @@ B.world=function(st,D,ctx){
   var b=[
     {pan:'z',show:['cover'],say:'Hi, I am <b>Mu</b>. I will walk you through this play in '+ctx.n+' short chapters, and ask you a few questions on the way. Here is your mission, and the story we will follow. Press <b>Next</b> when you are ready.',mood:'wave'},
   ];
+  if(st.incidents){
+    st.incidents.items.forEach(function(x,i){b.push({pan:'x',show:['f'+i],hl:'f'+i,mood:'oops',say:'<b>'+esc(x.lead)+'</b> '+esc(x.say)})});
+    b.push({pan:'x',show:['fnote'],mood:'think',say:esc(st.incidents.close)});
+  }
   st.intro.forEach(function(x,i){b.push({pan:'a',show:['i'+i],hl:'i'+i,say:'<b>'+esc(x.h)+'.</b> '+esc(x.t),mood:i===1?'oops':i===2?'happy':''})});
   if(st.tools){
     b.push({pan:'t',show:['tools'],hl:'tools',say:'Before the pitch, know what they use today. Load testing tools come in two kinds: <b>free and open source</b>, and <b>paid platforms</b>.'});
