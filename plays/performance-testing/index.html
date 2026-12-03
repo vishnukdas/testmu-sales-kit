@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../../assets/kit.css?v=202611252025">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="../../assets/play.css?v=202612011200">
-<link rel="stylesheet" href="../../assets/guide.css?v=202612031300">
+<link rel="stylesheet" href="../../assets/guide.css?v=202612031500">
 </head>
 <body>
 <header class="hero">
@@ -176,6 +176,24 @@ Decision owner:                     Decision date:</pre></div>
 /* Stage 1 content for the BDR story. Shown as a guided story with Mu by assets/guide.js (drawing helpers from assets/bdr.js).
    lg: brand logos from assets/logos/tools ('#word' shows a text chip). pg + c: a drawn pictogram and its colour.
    coach: the coach's note behind each scene. quiz: a one-question check (a = index of the right option). */
+var INCIDENTS={
+ h:'When the crowd shows up',
+ note:'From public news reports at the time. Use them as stories about the problem, never as claims about these companies today.',
+ items:[
+  {who:'Flipkart',event:'Big Billion Day sale',when:'Oct 2014',icon:'cart',code:'503',
+   what:'The site crashed for hours as shoppers poured in. The founders apologised to customers the next day.',
+   why:'Demand outran what the site was ready for.',
+   lead:'Big Billion Day, 2014.',say:"Flipkart's site crashed for hours as shoppers poured in. The founders apologised the next day."},
+  {who:"Best Buy, Walmart, Macy's",event:'Black Friday, US',when:'2006 to 2016',icon:'flag',code:'Down',
+   what:"A mobile traffic spike took BestBuy.com offline in 2014. Walmart.com and Macy's also buckled on Black Friday.",
+   why:'The busiest day of the year hit all at once.',
+   lead:'Black Friday in the US.',say:"Best Buy, Walmart and Macy's have all seen their sites buckle on the biggest shopping day of the year."},
+  {who:'Apple online store',event:'iPhone 6 preorders',when:'Sep 2014',icon:'phone',code:'Error',
+   what:'The store went down almost as soon as preorders opened, and stayed down for about two hours.',
+   why:'Huge numbers of buyers arrived in the same minute.',
+   lead:'A phone launch.',say:"When iPhone 6 preorders opened, Apple's own online store went down almost straight away."}],
+ close:'Every one of these crowds was expected. The date was on the calendar. The systems just were not ready for that load. That is what performance testing is for.'
+};
 var TOOLSCAPE={
  h:'What they use today',
  free:{h:'Free and open source',sub:'We run these scripts as they are',items:[
@@ -205,7 +223,7 @@ var TIMING={type:'timing',label:'Time it',icon:'calendar',title:'Reach out befor
 var DONT=['Locust or LoadRunner scripts run as they are','A price (deal desk owns pricing)'];
 var D={
 new:{mission:'Get the person who owns load testing on a call with your AE',steps:[
- {type:'world',label:'Their world',icon:'globe',title:'What we sell',tools:TOOLSCAPE,cap:'Flip the switch. That is the whole pitch.',
+ {type:'world',label:'Their world',icon:'globe',title:'What we sell',tools:TOOLSCAPE,incidents:INCIDENTS,cap:'Flip the switch. That is the whole pitch.',
   coach:'You do not need to explain performance testing. You need the right person, a signal, and five questions that show whether there is a deal. The buyer already has load scripts: HyperExecute runs those same scripts with load split across regions in one job, and creates and removes the load generators for each run.',
   intro:[
    {h:'What it is',i:'gauge',c:'#3E6BF0',t:'Performance testing (load testing) checks that an app stays fast when thousands of people use it at once, like on Black Friday.'},
@@ -296,7 +314,7 @@ new:{mission:'Get the person who owns load testing on a call with your AE',steps
    'Book it':'Replay chapter 7 and learn the good answer and the warning sign for each question.'}}
 ]},
 ex:{kicker:'Stage 1 · Existing customer',mission:'Turn a happy TestMu user into an intro to their load testing owner',steps:[
- {type:'world',label:'Their world',icon:'globe',title:'What we sell',tools:TOOLSCAPE,cap:'They already trust TestMu. Flip the switch.',
+ {type:'world',label:'Their world',icon:'globe',title:'What we sell',tools:TOOLSCAPE,incidents:INCIDENTS,cap:'They already trust TestMu. Flip the switch.',
   coach:'This is an expansion, not a cold sale. The account may run HyperExecute already, or only other TestMu products such as the browser and device cloud, KaneAI or Test Manager. Check which, align with the AM, use the champion you already have to reach the load testing owner, and book the call.',
   intro:[
    {h:'What it is',i:'gauge',c:'#3E6BF0',t:'Performance testing (load testing) checks that an app stays fast when thousands of people use it at once, like on Black Friday.'},
@@ -559,7 +577,7 @@ return {new:{kicker:'Stage 2 · Your mission',mission:'Turn the booked meeting i
 })();
 </script>
 <script src="../../assets/bdr.js?v=202612011200"></script>
-<script src="../../assets/guide.js?v=202612031300"></script>
+<script src="../../assets/guide.js?v=202612031500"></script>
 <script>
 (function(){
 var STORY='../../stories/performance-testing/';
